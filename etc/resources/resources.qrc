@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/">
+        <file>fonts/FontAwesome.ttf</file>
+        <file>fonts/Ubuntu-Bold.ttf</file>
+        <file>fonts/UbuntuMono.ttf</file>
+        <file>fonts/Ubuntu-Regular.ttf</file>
+    </qresource>
+</RCC>

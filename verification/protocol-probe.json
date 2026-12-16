@@ -1,0 +1,21 @@
+{
+  "packets": 2394,
+  "joystickValid": true,
+  "averageIntervalMs": 14.142082776431257,
+  "tags": [
+    {
+      "id": 15,
+      "hex": "000000001a3415100b7e"
+    },
+    {
+      "id": 16,
+      "hex": "555443"
+    },
+    {
+      "id": 12,
+      "hex": "060000000000000a0000010000"
+    }
+  ],
+  "errors": [],
+  "log": "00:00.2        DEBUG         Scale factor set to: 1\n00:00.3        WARNING       Populating font family aliases took 42 ms. Replace uses of missing font family \"Ubuntu\" with one that exists to avoid this cost. \n00:00.3        DEBUG         DS Client: Using new FMS address \"0.0.0.0\"\n00:00.3        DEBUG         DS Client: Using new radio address \"0.0.0.0\"\n00:00.3        DEBUG         DS Client: Using new robot address \"0.0.0.0\"\n00:00.3        DEBUG         DS Client: Using new FMS address \"\"\n00:00.3        DEBUG         DS Client: Using new radio address \"\"\n00:00.3        DEBUG         DS Client: Using new robot address \"127.0.0.1\"\n00:00.3        DEBUG         DS Client: Switched to FRC 2020 Protocol\n00:00.3        DEBUG         DS Client: Changing team number to 2207\n00:00.3        DEBUG         DS Events: Team number set to 2207\n00:00.3        DEBUG         DS Client: Setting position to 0\n00:00.3        DEBUG         DS Client: Setting alliance to 0\n00:00.3        WARNING       qrc:/qml/Widgets/Scrollbar.qml:130:5: QML Rectangle: Binding loop detected for property \"height\"\n00:00.5        DEBUG         DS Client: Resetting joysticks...\n00:00.5        DEBUG         DS Client: Registered new joystick with 6 axes, 1 hats and 10 buttons\n00:00.5        DEBUG         DS Client: Using new FMS address \"\"\n00:00.5        DEBUG         DS Client: Using new radio address \"\"\n00:00.5        DEBUG         DS Client: Using new robot address \"127.0.0.1\"\n00:00.5        DEBUG         DS Client: Resetting joysticks...\n00:00.5        DEBUG         DS Client: Registered new joystick with 6 axes, 1 hats and 10 buttons\n00:00.5        DEBUG         Initialized in  512 milliseconds\n00:00.9        DEBUG         DS Events: Robot communications set to false\n00:01.4        DEBUG         DS Events: FMS communications set to false\n00:01.4        DEBUG         DS Events: Robot code status set to false\n00:01.4        DEBUG         DS Events: Robot enabled state set to false\n00:01.4        DEBUG         DS Events: ESTOP set to false\n00:02.4        DEBUG         DS Events: Robot code status set to true\n00:02.4        DEBUG         DS Events: Robot communications set to true\n00:33.4        DEBUG         DS Events: Robot code status set to false\n00:33.4        DEBUG         DS Events: Robot communications set to false\n"
+}
