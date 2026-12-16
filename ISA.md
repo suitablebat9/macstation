@@ -1,5 +1,5 @@
 ---
-phase: climbing
+phase: complete
 ---
 # MacStation repository
 
@@ -34,4 +34,15 @@ A clone is sufficient to inspect and reproduce the work without recovering missi
 | ISC-REPO-4 | read README.md, SOURCE-REVISIONS.md and dependency licenses |
 
 ## Status
-Preparing source snapshot. Remote not yet created.
+Complete: private repository https://github.com/suitablebat9/macstation, main branch. A fresh GitHub clone passed the saved-trace assertions and retained the exact tested protocol implementation.
+
+## Evidence
+- ISC-REPO-1: GitHub readback reports suitablebat9/macstation, visibility PRIVATE, default branch main.
+- ISC-REPO-2: fresh clone at initial source commit 089d55c; protocol SHA-256 b0881a33ead8c4b390459e6ef761f3b58d75b98e40664133c457a206c607721c matches tested source; no gitlinks.
+- ISC-REPO-3: nine captured-trace assertions passed from the clean GitHub clone; generated output is ignored and git status remained clean.
+- ISC-REPO-4: README, SOURCE-REVISIONS and both vendored dependency licenses inspected; hardware limitations preserved.
+
+## Decisions
+- Source-only private repository; the installed app was not rebuilt or renamed for this packaging task.
+- Imported upstream formatting is preserved. Authored repository files pass the scoped whitespace check.
+- A repository-wide text scan was unavailable under the local credential-read guard; source selection was limited to the task's source tree and generated test evidence, excluding workstation configuration and the prior task record.
