@@ -34,6 +34,23 @@
  */
 static QString GENERIC_MAPPINGS;
 
+static bool nativeGameSir(const QJoystickDevice* joystick)
+{
+    return joystick && joystick->name.contains("GameSir-G7 SE", Qt::CaseInsensitive);
+}
+
+static int frcAxis(int axis)
+{
+    const int order[] = {0, 1, 4, 5, 2, 3};
+    return axis >= 0 && axis < 6 ? order[axis] : axis;
+}
+
+static qreal stickValue(Sint16 raw)
+{
+    const qreal value = raw < 0 ? raw / 32768.0 : raw / 32767.0;
+    return qAbs(value) < 0.02 ? 0.0 : value;
+}
+
 /**
  * Load a different generic/backup mapping for each operating system.
  */
@@ -182,6 +199,22 @@ void SDL_Joysticks::update()
         }
     }
 
+    // Initialize neutral HID values even without axis-change events.
+    for (auto joystick : m_joysticks) {
+        if (!nativeGameSir(joystick))
+            continue;
+        SDL_Joystick* device = SDL_JoystickFromInstanceID(joystick->instanceID);
+        if (!device)
+            continue;
+        for (int axis = 0; axis < qMin(6, SDL_JoystickNumAxes(device)); ++axis) {
+            const Sint16 raw = SDL_JoystickGetAxis(device, axis);
+            QJoystickAxisEvent value;
+            value.joystick = joystick;
+            value.axis = frcAxis(axis);
+            value.value = axis >= 4 ? (raw + 32768.0) / 65535.0 : stickValue(raw);
+            emit axisEvent(value);
+        }
+    }
     QTimer::singleShot (10, Qt::PreciseTimer, this, SLOT (update()));
 #endif
 }
@@ -195,6 +228,12 @@ void SDL_Joysticks::configureJoystick (const SDL_Event* event)
 {
 #ifdef SDL_SUPPORTED
     QJoystickDevice* joystick = getJoystick(event->jdevice.which);
+
+    // Raw HID is LX, LY, RX, RY, LT, RT, not the generic OSX profile.
+    if (nativeGameSir(joystick)) {
+        emit countChanged();
+        return;
+    }
 
     if (!SDL_IsGameController (event->cdevice.which)) {
         SDL_Joystick* js = SDL_JoystickFromInstanceID(joystick->instanceID);
@@ -334,8 +373,17 @@ QJoystickAxisEvent SDL_Joysticks::getAxisEvent (const SDL_Event* sdl_event)
 
 #ifdef SDL_SUPPORTED
     event.axis = sdl_event->caxis.axis;
-    event.value = static_cast<qreal> (sdl_event->caxis.value) / 32767;
     event.joystick = m_joysticks[sdl_event->cdevice.which];
+    const Sint16 raw = sdl_event->caxis.value;
+    if (nativeGameSir(event.joystick)) {
+        event.axis = frcAxis(event.axis);
+        event.value = sdl_event->caxis.axis >= 4 ? (raw + 32768.0) / 65535.0 : stickValue(raw);
+    } else if (SDL_GameControllerFromInstanceID(sdl_event->caxis.which)) {
+        event.axis = frcAxis(event.axis);
+        event.value = sdl_event->caxis.axis >= 4 ? qMax(0.0, raw / 32767.0) : stickValue(raw);
+    } else {
+        event.value = stickValue(raw);
+    }
 #else
     Q_UNUSED (sdl_event);
 #endif

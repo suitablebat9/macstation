@@ -35,6 +35,7 @@ const timer=setInterval(()=>{
  hal.symbols.HALSIM_GetJoystickButtons(0,ptr(buttons));
  hal.symbols.HALSIM_GetJoystickPOVs(0,ptr(povs));
  const state={attached:!!hal.symbols.HALSIM_GetDriverStationDsAttached(),enabled:!!hal.symbols.HALSIM_GetDriverStationEnabled(),auto:!!hal.symbols.HALSIM_GetDriverStationAutonomous(),test:!!hal.symbols.HALSIM_GetDriverStationTest(),axesCount:axes.readInt16LE(0),axis0:axes.readFloatLE(4),axis1:axes.readFloatLE(8),buttons:buttons.readUInt32LE(0),buttonCount:buttons[4],povCount:povs.readInt16LE(0)};
+ Object.assign(state,{axes:Array.from({length:Math.min(6,state.axesCount)},(_,index)=>axes.readFloatLE(4+index*4))});
  const text=JSON.stringify(state);
  if(text!==last) {console.log(text);samples.push({timeMs:ticks*50,...state});last=text;}
  ticks++;

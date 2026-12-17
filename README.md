@@ -8,6 +8,8 @@ This is an unofficial local build. Simulation integration is verified; physical 
 
 ## Changes
 
+- `21.04-mac.4`: correct GameSir trigger normalization and WPILib Xbox axis order; [physical neutral-axis verification](verification/axis-neutral-mac.4.md). Ethernet UDP diagnosis remains open.
+
 - `21.04-mac.3`: detect OS-visible USB pads through native HID on macOS and route SDL axis events by instance ID; verified with a USB GameSir G7 SE.
 
 - `21.04-mac.2`: fix overlapping numeric controls and duplicate dropdown arrows; [native UI verification](verification/ui-mac.2.md).

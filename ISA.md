@@ -1,5 +1,5 @@
 ---
-phase: complete
+phase: climbing
 ---
 # MacStation repository
 
@@ -17,6 +17,8 @@ The source, fixes, attribution and evidence remain available in a clean clone.
 A clone is sufficient to inspect and reproduce the work without recovering missing submodule edits.
 
 ## Criteria
+- ISC-AXIS-1: GameSir untouched stick axes 0/1/4/5 and untouched triggers 2/3 reach WPILib HAL as zero using the XboxController axis order. Falsifier: physical-only HAL trace or synthetic endpoint mapping assert.
+- ISC-NET-1: Disabled driver-station UDP communication works on the Ethernet path used by AdvantageScope. Falsifier: no valid roboRIO status reply; TCP reachability alone is not a pass.
 - ISC-PAD-1: The connected USB GameSir G7 SE is listed by the installed app without environment overrides. Falsifier: actual native USB Devices view lacks the OS-visible controller.
 - ISC-PAD-2: Axis-event routing uses SDL instance IDs correctly and the device exposes actual axis/button counts. Falsifier: source inspection and physical-controller enumeration readback.
 - ISC-UI-1: Every shared numeric control reserves separate space for its value and increment/decrement buttons. Falsifier: native screenshots show overlap at timing values 0, 100, 150 or team 2207.
@@ -32,6 +34,8 @@ A clone is sufficient to inspect and reproduce the work without recovering missi
 ## Test Strategy
 | Criterion | Probe |
 |---|---|
+| ISC-AXIS-1 | physical neutral HAL trace and mapping endpoint assertions |
+| ISC-NET-1 | disabled UDP probe and real native app communications |
 | ISC-PAD-1 | baseline bundled SDL count 0; MFI-off count 1; final native app view |
 | ISC-PAD-2 | actual SDL counts and instance-based routing source check |
 | ISC-UI-1 | native app Preferences, joystick and virtual joystick views |
@@ -45,6 +49,8 @@ A clone is sufficient to inspect and reproduce the work without recovering missi
 Complete: private repository https://github.com/suitablebat9/macstation, main branch. A fresh GitHub clone passed the saved-trace assertions and retained the exact tested protocol implementation.
 
 ## Evidence
+- ISC-AXIS-1: actual GameSir raw rest [128,128,128,128,-32768,-32768]; corrected app reports [0,0,0,0,0,0] in official physical-only HAL simulation while disabled. check-neutral-axes.ts guards the formerly untested neutral mapping.
+- ISC-NET-1: not passed. Ethernet TCP 5810/1740 reachable and AdvantageScope uses same destination; disabled UDP gets no replies. Header capture explicitly authorized but blocked on local admin authentication; CUA denies Terminal access.
 - ISC-PAD-1: actual macOS HID reports GameSir G7 SE USB; bundled SDL defaults enumerate 0, native-HID hint enumerates 1; installed mac.3 lists it and shows green joystick status without environment overrides.
 - ISC-PAD-2: installed app and official 2026.2.1 HAL simulation both report 6 axes / 17 buttons / 1 POV; physical-only fixture excludes virtual joystick, disabled throughout; event routing now looks up SDL instance IDs.
 - ISC-UI-1: installed mac.2 app visually inspected with team 2207 and timing values 0, 100 and 150; shared virtual joystick and POV controls fit; duplicate dropdown chevrons removed.
