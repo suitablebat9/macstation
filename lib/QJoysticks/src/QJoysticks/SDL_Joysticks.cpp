@@ -51,6 +51,10 @@ SDL_Joysticks::SDL_Joysticks (QObject* parent) : QObject (parent)
 {
 
 #ifdef SDL_SUPPORTED
+#if defined Q_OS_MAC
+    // Use native HID/HIDAPI: the MFi backend hides some OS-visible USB pads.
+    SDL_SetHint ("SDL_JOYSTICK_MFI", "0");
+#endif
     if (SDL_Init (SDL_INIT_HAPTIC | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER)) {
         qDebug() << "Cannot initialize SDL:" << SDL_GetError();
         qApp->quit();
@@ -157,12 +161,12 @@ void SDL_Joysticks::update()
             emit countChanged();
             break;
         case SDL_JOYAXISMOTION:
-            if(!SDL_IsGameController(event.cdevice.which))
+            if(!SDL_GameControllerFromInstanceID(event.jaxis.which))
             {
                emit axisEvent(getAxisEvent (&event));
             }break;
         case SDL_CONTROLLERAXISMOTION:
-            if(SDL_IsGameController(event.cdevice.which))
+            if(SDL_GameControllerFromInstanceID(event.caxis.which))
             {
               emit axisEvent(getAxisEvent (&event));
             }break;

@@ -22,7 +22,7 @@ const domain='com.http-frc-utilities-github-io.QDriverStation';
 const previous=execFileSync('defaults',['read',domain,'SettingsWindow.address'],{encoding:'utf8'}).trim();
 const previousVirtual=execFileSync('defaults',['read',domain,'VirtualJoystick.enabled'],{encoding:'utf8'}).trim();
 execFileSync('defaults',['write',domain,'SettingsWindow.address','-string','127.0.0.1']);
-execFileSync('defaults',['write',domain,'VirtualJoystick.enabled','-bool','true']);
+execFileSync('defaults',['write',domain,'VirtualJoystick.enabled','-bool',process.env.SIM_PHYSICAL?'false':'true']);
 const executable=process.argv[2]??'/Applications/QDriverStation 2207.app/Contents/MacOS/QDriverStation';
 const child=spawn(executable,[],{stdio:['ignore','pipe','pipe']});
 let appLog=''; child.stdout.on('data',d=>appLog+=d);child.stderr.on('data',d=>appLog+=d);

@@ -1,0 +1,46 @@
+{
+  "version": "2026.2.1",
+  "receiver": "official libhalsim_ds_socket",
+  "samples": [
+    {
+      "timeMs": 0,
+      "attached": false,
+      "enabled": false,
+      "auto": false,
+      "test": false,
+      "axesCount": 0,
+      "axis0": 0,
+      "axis1": 0,
+      "buttons": 0,
+      "buttonCount": 0,
+      "povCount": 0
+    },
+    {
+      "timeMs": 300,
+      "attached": true,
+      "enabled": false,
+      "auto": false,
+      "test": false,
+      "axesCount": 0,
+      "axis0": 0,
+      "axis1": 0,
+      "buttons": 0,
+      "buttonCount": 0,
+      "povCount": 0
+    },
+    {
+      "timeMs": 500,
+      "attached": true,
+      "enabled": false,
+      "auto": false,
+      "test": false,
+      "axesCount": 6,
+      "axis0": 0,
+      "axis1": 0,
+      "buttons": 0,
+      "buttonCount": 17,
+      "povCount": 1
+    }
+  ],
+  "appLog": "00:00.1        DEBUG         Scale factor set to: 1\n00:00.1        WARNING       Populating font family aliases took 31 ms. Replace uses of missing font family \"Ubuntu\" with one that exists to avoid this cost. \n00:00.2        DEBUG         DS Client: Using new FMS address \"0.0.0.0\"\n00:00.2        DEBUG         DS Client: Using new radio address \"0.0.0.0\"\n00:00.2        DEBUG         DS Client: Using new robot address \"0.0.0.0\"\n00:00.2        DEBUG         DS Client: Using new FMS address \"\"\n00:00.2        DEBUG         DS Client: Using new radio address \"\"\n00:00.2        DEBUG         DS Client: Using new robot address \"127.0.0.1\"\n00:00.2        DEBUG         DS Client: Switched to FRC 2020 Protocol\n00:00.2        DEBUG         DS Client: Changing team number to 2207\n00:00.2        DEBUG         DS Events: Team number set to 2207\n00:00.2        DEBUG         DS Client: Setting position to 0\n00:00.2        DEBUG         DS Client: Setting alliance to 0\n00:00.2        DEBUG         DS Client: Resetting joysticks...\n00:00.2        DEBUG         DS Client: Using new FMS address \"\"\n00:00.2        DEBUG         DS Client: Using new radio address \"\"\n00:00.2        DEBUG         DS Client: Using new robot address \"127.0.0.1\"\n00:00.2        DEBUG         DS Client: Resetting joysticks...\n00:00.2        DEBUG         Initialized in  235 milliseconds\n00:00.3        DEBUG         DS Events: Robot code status set to true\n00:00.3        DEBUG         DS Events: ESTOP set to false\n00:00.3        DEBUG         DS Events: Robot communications set to true\n00:00.3        DEBUG         DS Client: Resetting joysticks...\n00:00.3        DEBUG         DS Client: Registered new joystick with 6 axes, 1 hats and 17 buttons\n00:01.2        DEBUG         DS Events: FMS communications set to false\n"
+}

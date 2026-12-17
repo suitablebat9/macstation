@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const trace=JSON.parse(readFileSync(process.argv[2],'utf8'));
+assert.equal(trace.version,'2026.2.1');
+assert.equal(trace.receiver,'official libhalsim_ds_socket');
+assert(trace.samples.every((sample:any)=>!sample.enabled),'Robot must remain disabled');
+assert(trace.samples.some((sample:any)=>sample.attached&&sample.axesCount===6&&sample.buttonCount===17&&sample.povCount===1),'Physical GameSir input dimensions must reach HAL');
+assert(trace.appLog.includes('Registered new joystick with 6 axes, 1 hats and 17 buttons'));
+assert(!trace.appLog.includes('Registered new joystick with 6 axes, 1 hats and 10 buttons'),'Virtual joystick must not supply the test data');
+console.log('PASS: physical GameSir detected; 6 axes / 17 buttons / 1 POV reached WPILib 2026.2.1 HAL; disabled throughout.');
