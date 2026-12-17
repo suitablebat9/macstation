@@ -20,18 +20,63 @@
  * THE SOFTWARE.
  */
 
-import QtQuick 2.0
+import QtQuick 2.15
 import QtQuick.Controls 2.15
 
 import "../Globals.js" as Globals
 
 SpinBox {
+    id: control
     editable: true
-    implicitWidth: Globals.scale (64)
+    implicitWidth: Globals.scale (88)
     implicitHeight: Globals.scale (24)
+    leftPadding: down.indicator.width + Globals.scale (3)
+    rightPadding: up.indicator.width + Globals.scale (3)
+    topPadding: 0
+    bottomPadding: 0
+    font.family: Globals.uiFont
+    font.pixelSize: Globals.scale (12)
+    textFromValue: function(value, locale) { return value.toString() }
+    valueFromText: function(text, locale) { return Number.fromLocaleString(locale, text) }
 
-    // Qt 6 SpinBox doesn't support custom styling in the same way
-    // Basic styling through properties
+    contentItem: TextInput {
+        text: control.textFromValue(control.value, control.locale)
+        font: control.font
+        color: Globals.Colors.TextAreaForeground
+        horizontalAlignment: TextInput.AlignHCenter
+        verticalAlignment: TextInput.AlignVCenter
+        readOnly: !control.editable
+        validator: control.validator
+        inputMethodHints: Qt.ImhFormattedNumbersOnly
+        selectByMouse: true
+        clip: true
+    }
+
+    down.indicator: Rectangle {
+        x: 0
+        width: Globals.scale (22)
+        height: control.height
+        color: control.down.pressed ? Globals.Colors.WidgetBackgroundHighlight : "#DEDEDE"
+        Text {
+            anchors.centerIn: parent
+            text: "−"
+            font.pixelSize: Globals.scale (18)
+            color: control.enabled && control.value > control.from ? "#282828" : "#969696"
+        }
+    }
+
+    up.indicator: Rectangle {
+        x: control.width - width
+        width: Globals.scale (22)
+        height: control.height
+        color: control.up.pressed ? Globals.Colors.WidgetBackgroundHighlight : "#DEDEDE"
+        Text {
+            anchors.centerIn: parent
+            text: "+"
+            font.pixelSize: Globals.scale (18)
+            color: control.enabled && control.value < control.to ? "#282828" : "#969696"
+        }
+    }
 
     background: Rectangle {
         implicitWidth: parent.width

@@ -10,6 +10,7 @@ ComboBox {
     // Moves the current label to the right if set to true
     //
     property bool alignRight: false
+    indicator: Item {}
 
     //
     // Qt 6 ComboBox with simplified styling
@@ -33,7 +34,7 @@ ComboBox {
 
     contentItem: Text {
         leftPadding: alignRight ? 0 : Globals.spacing
-        rightPadding: alignRight ? Globals.spacing + Globals.scale(12) : 0
+        rightPadding: Globals.spacing + Globals.scale(12)
         smooth: true
         text: combo.displayText
         font.family: Globals.uiFont

@@ -132,7 +132,7 @@ RowLayout {
     ColumnLayout {
         Layout.fillWidth: true
         spacing: Globals.spacing
-        Layout.maximumWidth: Globals.scale (150)
+        Layout.maximumWidth: Globals.scale (205)
 
         //
         // Title label
@@ -146,6 +146,7 @@ RowLayout {
         // Practice timings controls & labels
         //
         GridLayout {
+            Layout.fillWidth: true
             columns: 2
             rowSpacing: Globals.scale (1)
             columnSpacing: Globals.spacing
@@ -163,7 +164,7 @@ RowLayout {
                 id: countdown
                 from: 0
                 to: 150
-                Layout.minimumWidth: Globals.scale (36)
+                Layout.minimumWidth: implicitWidth
             }
 
             Label {
@@ -179,7 +180,7 @@ RowLayout {
                 id: autonomous
                 from: 0
                 to: 150
-                Layout.minimumWidth: Globals.scale (36)
+                Layout.minimumWidth: implicitWidth
             }
 
             Label {
@@ -195,7 +196,7 @@ RowLayout {
                 id: delay
                 from: 0
                 to: 150
-                Layout.minimumWidth: Globals.scale (36)
+                Layout.minimumWidth: implicitWidth
             }
 
             Label {
@@ -211,7 +212,7 @@ RowLayout {
                 id: teleop
                 from: 0
                 to: 150
-                Layout.minimumWidth: Globals.scale (36)
+                Layout.minimumWidth: implicitWidth
             }
 
             Label {
@@ -227,7 +228,7 @@ RowLayout {
                 id: endGame
                 from: 0
                 to: 150
-                Layout.minimumWidth: Globals.scale (36)
+                Layout.minimumWidth: implicitWidth
             }
         }
 

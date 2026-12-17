@@ -399,7 +399,7 @@ Item {
                         enabled: false
                         from: 0
                         to: 360
-                        width: Globals.scale (64)
+                        width: implicitWidth
 
                         Connections {
                             target: QJoysticks
